@@ -73,8 +73,8 @@ export const metadata: Metadata = {
     shortcut: "/favicon.png",
   },
 
-  // ── Verification (fill in after Google Search Console setup) ──
-  // verification: { google: "YOUR_CODE_HERE" },
+  // ── Verification ──
+  verification: { google: "9NTs7ZR6Wx4CNrVTsHRVVOhM_sN_-1KE-D6NrwmJ3Gc" },
 
   // ── Other ──
   applicationName: "Party Yacht Goa",
