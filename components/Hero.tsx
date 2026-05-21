@@ -180,7 +180,7 @@ export default function Hero() {
         >
           {[
             { value: "11+", label: "Premium Yachts" },
-            { value: "500+", label: "Voyages Chartered" },
+            { value: "1,200+", label: "Parties Hosted" },
             { value: "4.9★", label: "Guest Rating" },
           ].map((stat, i) => (
             <div key={i} className="flex flex-col items-center gap-1">

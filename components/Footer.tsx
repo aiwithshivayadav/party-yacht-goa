@@ -1,13 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { Phone, Mail, MapPin, Instagram, Facebook, Youtube } from "lucide-react";
 
 const QUICK_LINKS = [
-  { label: "Experiences", href: "#experiences" },
-  { label: "Yacht Fleet", href: "#yachts" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Book Now", href: "#booking" },
+  { label: "Experiences", href: "/experiences" },
+  { label: "Yacht Fleet", href: "/yachts" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Blog & Guides", href: "/blog" },
+  { label: "About Us", href: "/about" },
+  { label: "Book Now", href: "/book" },
 ];
 
 const EXPERIENCES_LINKS = [
@@ -30,10 +32,6 @@ const SOCIALS = [
 const WA = "https://wa.me/918960070105";
 
 export default function Footer() {
-  const scrollTo = (href: string) => {
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
     <footer className="relative overflow-hidden" style={{ background: "#020408" }}>
       {/* Top gold line */}
@@ -97,14 +95,14 @@ export default function Footer() {
             <ul className="space-y-3">
               {QUICK_LINKS.map((link) => (
                 <li key={link.label}>
-                  <button
-                    onClick={() => scrollTo(link.href)}
+                  <Link
+                    href={link.href}
                     className="text-white/40 hover:text-gold text-sm transition-colors duration-300 flex items-center gap-2 group"
                     style={{ fontFamily: "var(--font-inter)" }}
                   >
                     <span className="w-4 h-px bg-white/20 group-hover:bg-gold group-hover:w-6 transition-all duration-300" />
                     {link.label}
-                  </button>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -199,12 +197,15 @@ export default function Footer() {
             © {new Date().getFullYear()} Party Yacht Goa. All rights reserved.
           </p>
           <div className="flex gap-6">
-            {["Privacy Policy", "Terms of Service", "partyyachtgoa.com"].map((t) => (
-              <span key={t} className="text-white/20 text-xs tracking-wide hover:text-white/40 transition-colors cursor-pointer"
-                style={{ fontFamily: "var(--font-inter)" }}>
-                {t}
-              </span>
-            ))}
+            <Link href="/privacy" className="text-white/20 text-xs tracking-wide hover:text-white/40 transition-colors" style={{ fontFamily: "var(--font-inter)" }}>
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="text-white/20 text-xs tracking-wide hover:text-white/40 transition-colors" style={{ fontFamily: "var(--font-inter)" }}>
+              Terms of Service
+            </Link>
+            <a href="https://partyyachtgoa.com" className="text-white/20 text-xs tracking-wide hover:text-white/40 transition-colors" style={{ fontFamily: "var(--font-inter)" }}>
+              partyyachtgoa.com
+            </a>
           </div>
         </div>
       </div>
