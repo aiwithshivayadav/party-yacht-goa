@@ -16,8 +16,18 @@ const OCCASIONS = [
   "Corporate Event", "DJ Night", "Proposal", "Fireworks Night", "Other",
 ];
 
-function buildWaMsg(f: { name: string; phone: string; date: string; time: string; guests: string; occasion: string; yacht: string; notes: string }) {
-  return `Hi Party Yacht Goa! 🛥️\n\n*Name:* ${f.name || "–"}\n*Phone:* ${f.phone || "–"}\n*Date:* ${f.date || "–"} at ${f.time || "–"}\n*Guests:* ${f.guests || "–"}\n*Occasion:* ${f.occasion || "–"}\n*Preferred Yacht:* ${f.yacht || "Any available"}\n*Notes:* ${f.notes || "None"}\n\nPlease confirm availability and pricing. Thank you!`;
+const ADD_ONS = [
+  { id: "photography", label: "📸 Photography", price: "₹3,000" },
+  { id: "decoration", label: "🎀 Decoration", price: "₹2,500" },
+  { id: "catering", label: "🍽️ Catering", price: "₹500/person" },
+  { id: "dj", label: "🎧 DJ Upgrade", price: "₹2,000" },
+  { id: "champagne", label: "🥂 Champagne", price: "₹1,500" },
+  { id: "cake", label: "🎂 Cake", price: "₹1,200" },
+];
+
+function buildWaMsg(f: { name: string; phone: string; date: string; time: string; guests: string; occasion: string; yacht: string; notes: string; addons: string[] }) {
+  const addonsText = f.addons.length > 0 ? f.addons.join(", ") : "None";
+  return `Hi Party Yacht Goa! 🛥️\n\n*Name:* ${f.name || "–"}\n*Phone:* ${f.phone || "–"}\n*Date:* ${f.date || "–"} at ${f.time || "–"}\n*Guests:* ${f.guests || "–"}\n*Occasion:* ${f.occasion || "–"}\n*Preferred Yacht:* ${f.yacht || "Any available"}\n*Add-ons:* ${addonsText}\n*Notes:* ${f.notes || "None"}\n\nPlease confirm availability and pricing. Thank you!`;
 }
 
 export default function ContactPage() {
@@ -25,10 +35,14 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     name: "", phone: "", date: "", time: "17:00",
-    guests: "", occasion: "", yacht: "", notes: "",
+    guests: "", occasion: "", yacht: "", notes: "", addons: [] as string[],
   });
 
   const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
+  const toggleAddon = (id: string) => setForm((f) => ({
+    ...f,
+    addons: f.addons.includes(id) ? f.addons.filter((a) => a !== id) : [...f.addons, id],
+  }));
   const today = new Date().toISOString().split("T")[0];
 
   const canNext = () => {
@@ -102,6 +116,43 @@ export default function ContactPage() {
                 </svg>
                 Chat on WhatsApp Now
               </a>
+
+              {/* Google Maps */}
+              <div className="rounded-xl overflow-hidden" style={{ border: "1px solid rgba(201,169,110,0.2)" }}>
+                <div className="px-4 py-3 flex items-center gap-2" style={{ background: "rgba(201,169,110,0.06)", borderBottom: "1px solid rgba(201,169,110,0.12)" }}>
+                  <MapPin size={13} className="text-gold" />
+                  <span className="text-white/50 text-[11px] tracking-[0.15em] uppercase" style={{ fontFamily: "var(--font-inter)" }}>Find Us — Panaji Marina</span>
+                </div>
+                <iframe
+                  title="Party Yacht Goa location"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3847.5316282766!2d73.82969987500254!3d15.505199484890246!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bbfc10e5e14f9a1%3A0x95c5e74aa0c5c2d7!2sPanaji%20Jetty%2C%20Panaji%2C%20Goa!5e0!3m2!1sen!2sin!4v1716289200000!5m2!1sen!2sin"
+                  width="100%"
+                  height="200"
+                  style={{ border: 0, display: "block", filter: "invert(90%) hue-rotate(180deg)" }}
+                  allowFullScreen
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
+
+              {/* Trust Badges */}
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  { icon: "🛡️", title: "Licensed & Insured", sub: "Goa Maritime Board" },
+                  { icon: "⭐", title: "4.9★ Rated", sub: "300+ verified reviews" },
+                  { icon: "🏆", title: "Est. 2014", sub: "10+ years of excellence" },
+                  { icon: "✅", title: "Safety Certified", sub: "100% compliance record" },
+                ].map((b) => (
+                  <div key={b.title} className="flex items-start gap-2.5 p-3 rounded-xl"
+                    style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)" }}>
+                    <span className="text-lg leading-none mt-0.5">{b.icon}</span>
+                    <div>
+                      <div className="text-white/80 text-[11px] font-medium" style={{ fontFamily: "var(--font-inter)" }}>{b.title}</div>
+                      <div className="text-white/30 text-[10px]" style={{ fontFamily: "var(--font-inter)" }}>{b.sub}</div>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
             {/* Booking form */}
@@ -210,6 +261,31 @@ export default function ContactPage() {
                               ))}
                             </div>
                           </div>
+                          <div>
+                            <label className="field-label">Add-ons <span className="text-white/20 normal-case tracking-normal text-[10px]">(optional — select all that apply)</span></label>
+                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
+                              {ADD_ONS.map((addon) => {
+                                const selected = form.addons.includes(addon.id);
+                                return (
+                                  <button
+                                    key={addon.id}
+                                    type="button"
+                                    onClick={() => toggleAddon(addon.id)}
+                                    className="flex flex-col items-start px-3 py-2.5 rounded-xl text-xs text-left transition-all duration-300"
+                                    style={{
+                                      fontFamily: "var(--font-inter)",
+                                      background: selected ? "rgba(201,169,110,0.12)" : "rgba(255,255,255,0.03)",
+                                      border: selected ? "1px solid rgba(201,169,110,0.4)" : "1px solid rgba(255,255,255,0.07)",
+                                      color: selected ? "var(--gold-light)" : "rgba(255,255,255,0.5)",
+                                    }}
+                                  >
+                                    <span>{addon.label}</span>
+                                    <span className="text-[10px] mt-0.5" style={{ color: selected ? "rgba(201,169,110,0.6)" : "rgba(255,255,255,0.25)" }}>{addon.price}</span>
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
                           <LuxField label="Any Special Requests?" type="text" value={form.notes} onChange={set("notes")} placeholder="Décor, food, music preferences..." />
                         </div>
                       </motion.div>
@@ -231,6 +307,7 @@ export default function ContactPage() {
                             { label: "Occasion", value: form.occasion || "–" },
                             { label: "Yacht", value: form.yacht || "Open to recommendation" },
                             { label: "Notes", value: form.notes || "–" },
+                            { label: "Add-ons", value: form.addons.length > 0 ? form.addons.join(", ") : "None" },
                           ].map((r) => (
                             <div key={r.label} className="flex justify-between items-center py-3 border-b border-white/5">
                               <span className="text-white/30 text-xs tracking-[0.15em] uppercase" style={{ fontFamily: "var(--font-inter)" }}>{r.label}</span>
@@ -280,7 +357,7 @@ export default function ContactPage() {
                   <p className="text-white/40 text-sm max-w-sm" style={{ fontFamily: "var(--font-inter)", lineHeight: 1.8 }}>
                     We&apos;ve received your details in WhatsApp. Expect a reply from our team within 15 minutes.
                   </p>
-                  <button onClick={() => { setSubmitted(false); setStep(1); setForm({ name: "", phone: "", date: "", time: "17:00", guests: "", occasion: "", yacht: "", notes: "" }); }}
+                  <button onClick={() => { setSubmitted(false); setStep(1); setForm({ name: "", phone: "", date: "", time: "17:00", guests: "", occasion: "", yacht: "", notes: "", addons: [] }); }}
                     className="btn-outline-gold text-[12px] py-3 px-8">
                     Submit Another Enquiry
                   </button>

@@ -24,6 +24,7 @@ const NAV_LINKS = [
     ],
   },
   { label: "Gallery", href: "/gallery" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
   { label: "Book Now", href: "/book" },

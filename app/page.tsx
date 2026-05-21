@@ -17,6 +17,8 @@ import BookingSection from "@/components/BookingSection";
 import WhatsAppCTA from "@/components/WhatsAppCTA";
 import FaqSection from "@/components/FaqSection";
 import TrustBar from "@/components/TrustBar";
+import VideoSection from "@/components/VideoSection";
+import BlogPreview from "@/components/BlogPreview";
 import Footer from "@/components/Footer";
 
 const FloatingWhatsApp = dynamic(() => import("@/components/FloatingWhatsApp"), {
@@ -69,9 +71,11 @@ export default function Home() {
         <YachtCollection />
         <GoaExperience />
         <Gallery />
+        <VideoSection />
         <Testimonials />
         <BookingSection />
         <FaqSection />
+        <BlogPreview />
         <WhatsAppCTA />
         <Footer />
       </main>
