@@ -126,6 +126,46 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 
 export default function AdminDashboard() {
   const [period, setPeriod] = useState<"7d" | "30d" | "12m">("12m");
+  const [stats, setStats] = useState<any>(null);
+  const [chartData, setChartData] = useState(REVENUE_DATA);
+
+  useEffect(() => {
+    fetch("/api/dashboard/stats")
+      .then((r) => r.json())
+      .then((data) => {
+        if (!data.error) {
+          setStats(data);
+          if (data.recentRevenue?.length) {
+            // Merge booking count from mock since API only returns revenue
+            const merged = data.recentRevenue.map((r: any, i: number) => ({
+              ...r,
+              bookings: REVENUE_DATA[i]?.bookings ?? 0,
+            }));
+            setChartData(merged);
+          }
+        }
+      })
+      .catch(() => {/* keep defaults */});
+  }, []);
+
+  const fmt = (n: number) => {
+    if (n >= 10000000) return `₹${(n / 10000000).toFixed(1)}Cr`;
+    if (n >= 100000) return `₹${(n / 100000).toFixed(1)}L`;
+    if (n >= 1000) return `₹${(n / 1000).toFixed(0)}K`;
+    return `₹${n}`;
+  };
+
+  const revenueVal = stats ? fmt(stats.revenue.total) : "₹38.4L";
+  const bookingsVal = stats ? String(stats.bookings.total) : "287";
+  const leadsVal = stats ? String(stats.leads.active) : "23";
+  const fleetVal = stats ? String(stats.fleet.total) : "11";
+  const revGrowth = stats ? `${stats.revenue.growth >= 0 ? "+" : ""}${stats.revenue.growth}%` : "+18.2%";
+  const bkGrowth = stats
+    ? stats.bookings.lastMonth > 0
+      ? `+${(((stats.bookings.thisMonth - stats.bookings.lastMonth) / stats.bookings.lastMonth) * 100).toFixed(1)}%`
+      : "+0%"
+    : "+12.4%";
+  const leadSub = stats ? `${stats.leads.newToday} new today` : "+5 today";
 
   return (
     <div className="space-y-6 pb-8">
@@ -149,10 +189,10 @@ export default function AdminDashboard() {
 
       {/* KPI Cards */}
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">
-        <StatCard label="Total Revenue" value="₹38.4L" sub="This financial year" trend="+18.2%" trendUp icon={CreditCard} color="#c9a96e" delay={0} />
-        <StatCard label="Total Bookings" value="287" sub="Completed voyages" trend="+12.4%" trendUp icon={CalendarDays} color="#6366f1" delay={0.05} />
-        <StatCard label="Active Leads" value="23" sub="Awaiting response" trend="+5 today" trendUp icon={Users} color="#22d3ee" delay={0.1} />
-        <StatCard label="Fleet Active" value="11" sub="All yachts operational" trend="100%" trendUp icon={Ship} color="#34d399" delay={0.15} />
+        <StatCard label="Total Revenue" value={revenueVal} sub="All completed bookings" trend={revGrowth} trendUp={!revGrowth.startsWith("-")} icon={CreditCard} color="#c9a96e" delay={0} />
+        <StatCard label="Total Bookings" value={bookingsVal} sub="All time" trend={bkGrowth} trendUp={!bkGrowth.startsWith("-")} icon={CalendarDays} color="#6366f1" delay={0.05} />
+        <StatCard label="Active Leads" value={leadsVal} sub={leadSub} trend={leadSub} trendUp icon={Users} color="#22d3ee" delay={0.1} />
+        <StatCard label="Fleet Active" value={fleetVal} sub="Yachts operational" trend="100%" trendUp icon={Ship} color="#34d399" delay={0.15} />
       </div>
 
       {/* Charts Row */}
@@ -184,7 +224,7 @@ export default function AdminDashboard() {
             </div>
           </div>
           <ResponsiveContainer width="100%" height={240}>
-            <AreaChart data={REVENUE_DATA} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
+            <AreaChart data={chartData} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="revenueGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#c9a96e" stopOpacity={0.25} />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
@@ -21,16 +21,61 @@ const MOCK_BOOKINGS = [
   { id: "7", code: "PYG-B-2025-0038", name: "Pooja Nair", email: "pooja.n@yahoo.com", phone: "+91 32109 87654", yacht: "Sunset 42", date: "2025-05-12", time: "17:30", duration: "2hr", guests: 6, occasion: "Couple Date", total: 42000, paid: 0, status: "CANCELLED", paymentStatus: "PENDING", addons: [], createdAt: new Date(Date.now() - 12 * 86400000) },
 ];
 
-const STATUS_TABS = [
-  { id: "ALL", label: "All Bookings", count: 7 },
-  { id: "PENDING", label: "Pending", count: 1 },
-  { id: "CONFIRMED", label: "Confirmed", count: 3 },
-  { id: "COMPLETED", label: "Completed", count: 2 },
-  { id: "CANCELLED", label: "Cancelled", count: 1 },
+const STATUS_TAB_DEFS = [
+  { id: "ALL",       label: "All Bookings" },
+  { id: "PENDING",   label: "Pending"      },
+  { id: "CONFIRMED", label: "Confirmed"    },
+  { id: "COMPLETED", label: "Completed"    },
+  { id: "CANCELLED", label: "Cancelled"    },
 ];
 
 // Calendar view data
 const CALENDAR_DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+// Shape of a booking row — covers both API shape and mock shape
+type BookingRow = {
+  id: string;
+  code: string;
+  name: string;
+  email: string;
+  phone: string;
+  yacht: string;
+  date: string;
+  time: string;
+  duration: string;
+  guests: number;
+  occasion: string;
+  total: number;
+  paid: number;
+  status: string;
+  paymentStatus: string;
+  addons: string[];
+  createdAt: Date;
+};
+
+// Normalise an API booking record into BookingRow shape
+function normaliseBooking(b: Record<string, unknown>): BookingRow {
+  const yachtField = b.yacht as Record<string, unknown> | undefined;
+  return {
+    id: String(b.id ?? ""),
+    code: String(b.bookingCode ?? b.code ?? ""),
+    name: String(b.customerName ?? b.name ?? ""),
+    email: String(b.customerEmail ?? b.email ?? ""),
+    phone: String(b.customerPhone ?? b.phone ?? ""),
+    yacht: yachtField ? String(yachtField.name ?? "") : String(b.yacht ?? ""),
+    date: String(b.date ?? ""),
+    time: String(b.time ?? ""),
+    duration: String(b.duration ?? ""),
+    guests: Number(b.adults ?? b.guests ?? 0),
+    occasion: String(b.occasion ?? ""),
+    total: Number(b.totalAmount ?? b.total ?? 0),
+    paid: Number(b.paidAmount ?? b.paid ?? 0),
+    status: String(b.status ?? ""),
+    paymentStatus: String(b.paymentStatus ?? ""),
+    addons: Array.isArray(b.addons) ? (b.addons as string[]) : [],
+    createdAt: b.createdAt ? new Date(b.createdAt as string) : new Date(),
+  };
+}
 
 export default function BookingsPage() {
   const [tab, setTab] = useState("ALL");
@@ -39,23 +84,87 @@ export default function BookingsPage() {
   const [actionMenu, setActionMenu] = useState<string | null>(null);
   const [currentMonth] = useState(new Date(2025, 4, 1)); // May 2025
 
+  // API state
+  const [bookings, setBookings] = useState<BookingRow[]>(MOCK_BOOKINGS);
+  const [loading, setLoading] = useState(false);
+  const [counts, setCounts] = useState<Record<string, number>>({
+    ALL: MOCK_BOOKINGS.length,
+    PENDING: MOCK_BOOKINGS.filter((b) => b.status === "PENDING").length,
+    CONFIRMED: MOCK_BOOKINGS.filter((b) => b.status === "CONFIRMED").length,
+    COMPLETED: MOCK_BOOKINGS.filter((b) => b.status === "COMPLETED").length,
+    CANCELLED: MOCK_BOOKINGS.filter((b) => b.status === "CANCELLED").length,
+  });
+
+  const fetchBookings = useCallback(async (statusFilter: string, searchQuery: string) => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams();
+      if (statusFilter !== "ALL") params.set("status", statusFilter);
+      if (searchQuery) params.set("search", searchQuery);
+      params.set("limit", "100");
+
+      const res = await fetch(`/api/bookings?${params.toString()}`);
+      if (!res.ok) throw new Error("API error");
+
+      const data = await res.json();
+      const rows = (data.bookings as Record<string, unknown>[]).map(normaliseBooking);
+      setBookings(rows);
+
+      // Also fetch counts for all statuses so tabs stay accurate
+      const countRes = await fetch("/api/bookings?limit=200");
+      if (countRes.ok) {
+        const allData = await countRes.json();
+        const allRows = (allData.bookings as Record<string, unknown>[]).map(normaliseBooking);
+        const newCounts: Record<string, number> = {
+          ALL: allData.total ?? allRows.length,
+          PENDING: allRows.filter((b) => b.status === "PENDING").length,
+          CONFIRMED: allRows.filter((b) => b.status === "CONFIRMED").length,
+          COMPLETED: allRows.filter((b) => b.status === "COMPLETED").length,
+          CANCELLED: allRows.filter((b) => b.status === "CANCELLED").length,
+        };
+        setCounts(newCounts);
+      }
+    } catch {
+      // Graceful fallback: keep whatever data we have (mock or previous fetch)
+      console.warn("Bookings API unavailable, using fallback data");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  // Fetch on mount and when tab/search changes (debounced for search)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchBookings(tab, search);
+    }, search ? 300 : 0);
+    return () => clearTimeout(timer);
+  }, [tab, search, fetchBookings]);
+
+  const STATUS_TABS = STATUS_TAB_DEFS.map((t) => ({ ...t, count: counts[t.id] ?? 0 }));
+
   const filtered = useMemo(() => {
-    let d = MOCK_BOOKINGS;
+    // Client-side filter on top of whatever the API returned
+    let d = bookings;
     if (tab !== "ALL") d = d.filter((b) => b.status === tab);
     if (search) {
       const q = search.toLowerCase();
-      d = d.filter((b) => b.name.toLowerCase().includes(q) || b.code.toLowerCase().includes(q) || b.yacht.toLowerCase().includes(q));
+      d = d.filter(
+        (b) =>
+          b.name.toLowerCase().includes(q) ||
+          b.code.toLowerCase().includes(q) ||
+          b.yacht.toLowerCase().includes(q)
+      );
     }
     return d;
-  }, [tab, search]);
+  }, [bookings, tab, search]);
 
   // Simple calendar generation for May 2025
   const daysInMonth = 31;
   const firstDay = new Date(2025, 4, 1).getDay();
   const calendarCells = Array.from({ length: firstDay + daysInMonth }, (_, i) => i < firstDay ? null : i - firstDay + 1);
 
-  const bookingsByDay: Record<number, typeof MOCK_BOOKINGS> = {};
-  MOCK_BOOKINGS.forEach((b) => {
+  const bookingsByDay: Record<number, BookingRow[]> = {};
+  bookings.forEach((b) => {
     const day = new Date(b.date).getDate();
     if (!bookingsByDay[day]) bookingsByDay[day] = [];
     bookingsByDay[day].push(b);
@@ -187,8 +296,19 @@ export default function BookingsPage() {
         </motion.div>
       )}
 
+      {/* LOADING SKELETON */}
+      {loading && view === "list" && (
+        <div className="rounded-2xl overflow-hidden" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>
+          <div className="p-5 space-y-3">
+            {[1, 2, 3, 4].map((n) => (
+              <div key={n} className="h-14 rounded-xl animate-pulse" style={{ background: "rgba(255,255,255,0.04)" }} />
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* LIST VIEW */}
-      {view === "list" && (
+      {view === "list" && !loading && (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
           className="rounded-2xl overflow-hidden"
           style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.05)" }}>

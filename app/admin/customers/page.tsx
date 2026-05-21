@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Search, MessageCircle, Phone, Mail, Eye, Star, Calendar } from "lucide-react";
 
 const CUSTOMERS = [
@@ -14,6 +15,7 @@ const CUSTOMERS = [
 const fmt=(n:number)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
 
 export default function CustomersPage() {
+  const router = useRouter();
   const [search,setSearch]=useState("");
   const filtered=CUSTOMERS.filter(c=>!search||(c.name+c.email+c.phone).toLowerCase().includes(search.toLowerCase()));
   return (
@@ -39,7 +41,7 @@ export default function CustomersPage() {
             </tr></thead>
             <tbody>
               {filtered.map((c,i)=>(
-                <tr key={c.id} className="group" style={{borderBottom:"1px solid rgba(255,255,255,0.03)"}}>
+                <tr key={c.id} className="group cursor-pointer hover:bg-white/[0.02] transition-colors" style={{borderBottom:"1px solid rgba(255,255,255,0.03)"}} onClick={()=>router.push(`/admin/customers/${c.id}`)}>
                   <td className="px-5 py-4">
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0" style={{background:"rgba(201,169,110,0.15)",color:"#c9a96e",fontFamily:"var(--font-inter)"}}>{c.avatar}</div>
@@ -54,7 +56,7 @@ export default function CustomersPage() {
                   <td className="px-5 py-4"><div className="text-[13px] font-medium" style={{color:"rgba(255,255,255,0.8)",fontFamily:"var(--font-inter)"}}>{fmt(c.spent)}</div></td>
                   <td className="px-5 py-4"><div className="text-[12px]" style={{color:"rgba(255,255,255,0.4)",fontFamily:"var(--font-inter)"}}>{new Date(c.lastBooking).toLocaleDateString("en-IN",{day:"2-digit",month:"short"})}</div></td>
                   <td className="px-5 py-4"><div className="flex gap-0.5">{Array.from({length:5},(_, j)=><Star key={j} size={11} fill={j<c.rating?"#c9a96e":"transparent"} style={{color:"#c9a96e"}}/> )}</div></td>
-                  <td className="px-5 py-4">
+                  <td className="px-5 py-4" onClick={e=>e.stopPropagation()}>
                     <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                       <a href={`https://wa.me/${c.phone.replace(/\D/g,"")}`} target="_blank" className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-white/10"><MessageCircle size={13} style={{color:"#25d366"}}/></a>
                       <a href={`tel:${c.phone}`} className="w-7 h-7 rounded-lg flex items-center justify-center hover:bg-white/10"><Phone size={13} style={{color:"rgba(255,255,255,0.4)"}}/></a>

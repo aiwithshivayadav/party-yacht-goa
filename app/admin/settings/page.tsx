@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Save, Globe, Bell, CreditCard, Mail, MessageCircle, Shield, Palette, ChevronRight } from "lucide-react";
+import { Save, Globe, Bell, CreditCard, Mail, MessageCircle, Shield, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 
 const SECTIONS = [
   { id: "general", icon: Globe, label: "General" },
@@ -42,37 +43,92 @@ function Toggle({ value, onChange }: { value: boolean; onChange: (v: boolean) =>
   );
 }
 
+const DEFAULT_SETTINGS = {
+  siteName: "Party Yacht Goa",
+  siteUrl: "https://partyyachtgoa.com",
+  whatsapp: "918960070105",
+  emailAdmin: "admin@partyyachtgoa.com",
+  timezone: "Asia/Kolkata",
+  currency: "INR",
+  razorpayKey: "",
+  razorpaySecret: "",
+  resendKey: "",
+  emailFrom: "bookings@partyyachtgoa.com",
+  notifNewLead: true,
+  notifNewBooking: true,
+  notifPayment: true,
+  notifWhatsapp: true,
+  autoConfirmEmail: true,
+  autoWhatsapp: true,
+};
+
+type SettingsState = typeof DEFAULT_SETTINGS;
+
 export default function SettingsPage() {
   const [active, setActive] = useState("general");
-  const [saved, setSaved] = useState(false);
-  const [settings, setSettings] = useState({
-    siteName: "Party Yacht Goa",
-    siteUrl: "https://partyyachtgoa.com",
-    phone: "+91 89600 70105",
-    whatsapp: "918960070105",
-    email: "admin@partyyachtgoa.com",
-    timezone: "Asia/Kolkata",
-    currency: "INR",
-    razorpayKey: "rzp_test_xxxxxxxxxx",
-    razorpaySecret: "",
-    resendKey: "",
-    emailFrom: "bookings@partyyachtgoa.com",
-    emailAdmin: "admin@partyyachtgoa.com",
-    notifNewLead: true,
-    notifNewBooking: true,
-    notifPayment: true,
-    notifWhatsapp: true,
-    autoConfirmEmail: true,
-    autoWhatsapp: true,
-  });
+  const [loading, setLoading] = useState(false);
+  const [initialLoading, setInitialLoading] = useState(true);
+  const [settings, setSettings] = useState<SettingsState>(DEFAULT_SETTINGS);
+
+  // Load settings from API on mount
+  useEffect(() => {
+    async function loadSettings() {
+      try {
+        const res = await fetch("/api/settings");
+        if (!res.ok) throw new Error("Failed to load");
+        const data: Record<string, string> = await res.json();
+
+        // Merge DB values into defaults — booleans are stored as strings "true"/"false"
+        setSettings((prev) => {
+          const merged = { ...prev };
+          for (const key of Object.keys(prev) as (keyof SettingsState)[]) {
+            if (key in data) {
+              const raw = data[key];
+              if (typeof prev[key] === "boolean") {
+                (merged as any)[key] = raw === "true";
+              } else {
+                (merged as any)[key] = raw;
+              }
+            }
+          }
+          return merged;
+        });
+      } catch {
+        toast.error("Failed to load settings");
+      } finally {
+        setInitialLoading(false);
+      }
+    }
+    loadSettings();
+  }, []);
 
   const save = async () => {
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2500);
+    setLoading(true);
+    try {
+      const res = await fetch("/api/settings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(settings),
+      });
+      if (!res.ok) throw new Error("Save failed");
+      toast.success("Settings saved");
+    } catch {
+      toast.error("Failed to save settings");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const s = settings;
   const set = (k: string, v: any) => setSettings((prev) => ({ ...prev, [k]: v }));
+
+  if (initialLoading) {
+    return (
+      <div className="flex items-center justify-center h-64">
+        <Loader2 size={20} className="animate-spin" style={{ color: "rgba(201,169,110,0.6)" }} />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-5 pb-8 max-w-5xl">
@@ -158,7 +214,7 @@ export default function SettingsPage() {
                 </Field>
                 <div className="p-4 rounded-xl" style={{ background: "rgba(201,169,110,0.06)", border: "1px solid rgba(201,169,110,0.15)" }}>
                   <p className="text-[12px] leading-relaxed" style={{ color: "rgba(201,169,110,0.8)", fontFamily: "var(--font-inter)" }}>
-                    💡 Razorpay accepts INR payments. Use test keys (rzp_test_*) for development and live keys (rzp_live_*) for production.
+                    Razorpay accepts INR payments. Use test keys (rzp_test_*) for development and live keys (rzp_live_*) for production.
                   </p>
                 </div>
               </div>
@@ -226,16 +282,18 @@ export default function SettingsPage() {
           )}
 
           {/* Save */}
-          <button onClick={save}
-            className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-[13px] font-medium transition-all"
+          <button
+            onClick={save}
+            disabled={loading}
+            className="flex items-center gap-2 px-6 py-2.5 rounded-xl text-[13px] font-medium transition-all disabled:opacity-60 disabled:cursor-not-allowed"
             style={{
-              background: saved ? "rgba(16,185,129,0.15)" : "rgba(201,169,110,0.15)",
-              border: saved ? "1px solid rgba(16,185,129,0.3)" : "1px solid rgba(201,169,110,0.3)",
-              color: saved ? "#34d399" : "#c9a96e",
+              background: "rgba(201,169,110,0.15)",
+              border: "1px solid rgba(201,169,110,0.3)",
+              color: "#c9a96e",
               fontFamily: "var(--font-inter)",
             }}>
-            <Save size={14} />
-            {saved ? "Saved!" : "Save Settings"}
+            {loading ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
+            {loading ? "Saving…" : "Save Settings"}
           </button>
         </div>
       </div>
