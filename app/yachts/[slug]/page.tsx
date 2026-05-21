@@ -49,5 +49,51 @@ export default async function YachtDetailPage({ params }: { params: Promise<{ sl
   const yacht = YACHTS.find((y) => y.slug === slug);
   if (!yacht) notFound();
 
-  return <YachtDetailClient yacht={yacht} />;
+  const productSchema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${yacht.name} Yacht Charter — Goa`,
+    description: yacht.description,
+    image: `${BASE}/yachts/${slug}/${slug}-1.jpeg`,
+    brand: { "@type": "Brand", name: "Party Yacht Goa" },
+    offers: {
+      "@type": "Offer",
+      price: yacht.priceFrom.toString(),
+      priceCurrency: "INR",
+      availability: "https://schema.org/InStock",
+      url: `${BASE}/yachts/${slug}`,
+      seller: { "@type": "Organization", name: "Party Yacht Goa" },
+    },
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: yacht.rating.toString(),
+      reviewCount: yacht.reviews.toString(),
+      bestRating: "5",
+      worstRating: "1",
+    },
+  };
+
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE },
+      { "@type": "ListItem", position: 2, name: "Yachts", item: `${BASE}/yachts` },
+      { "@type": "ListItem", position: 3, name: yacht.name, item: `${BASE}/yachts/${slug}` },
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      <YachtDetailClient yacht={yacht} />
+    </>
+  );
 }
