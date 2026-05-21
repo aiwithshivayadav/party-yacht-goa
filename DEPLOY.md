@@ -17,6 +17,30 @@ Enter your root password when prompted.
 
 ---
 
+## STEP 1B — Set up PostgreSQL
+
+```bash
+# Install PostgreSQL
+apt-get install -y postgresql postgresql-contrib
+systemctl start postgresql
+systemctl enable postgresql
+
+# Create database and user
+sudo -u postgres psql -c "CREATE USER pyg_user WITH PASSWORD 'your_secure_password';"
+sudo -u postgres psql -c "CREATE DATABASE partyyachtgoa OWNER pyg_user;"
+sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE partyyachtgoa TO pyg_user;"
+
+# Your DATABASE_URL will be:
+# postgresql://pyg_user:your_secure_password@localhost:5432/partyyachtgoa
+```
+
+Add the `DATABASE_URL` to your `.env.production` before building:
+```bash
+echo 'DATABASE_URL="postgresql://pyg_user:your_secure_password@localhost:5432/partyyachtgoa"' >> /var/www/partyyachtgoa/.env.production
+```
+
+---
+
 ## STEP 2 — Install Node.js 20
 
 ```bash
@@ -77,6 +101,12 @@ npm install
 
 # Build for production
 npm run build
+
+# Push the Prisma schema to the database (creates all tables)
+npm run db:push
+
+# Seed the database with initial data (admin user, yachts, etc.)
+npm run db:seed
 ```
 
 This will take 1–3 minutes. You should see "Route (app)" compilation output.
