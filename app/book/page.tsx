@@ -75,6 +75,24 @@ export default function BookPage() {
     return true;
   };
 
+  const buildWaMsg = () => {
+    const addonLabels = form.addons.map((a) => ADDON_LABELS[a] || a).join(", ");
+    return [
+      `Hi! I'd like to book a yacht in Goa 🛥️`,
+      ``,
+      `*Yacht:* ${selectedYacht?.name || "Any available yacht"}`,
+      `*Occasion:* ${form.occasion}`,
+      `*Date:* ${form.date}`,
+      `*Time:* ${form.time}`,
+      `*Duration:* ${form.duration}`,
+      `*Guests:* ${form.adults} adults${form.children > 0 ? `, ${form.children} children` : ""}`,
+      form.addons.length ? `*Add-ons:* ${addonLabels}` : "",
+      `*Name:* ${form.name}`,
+      `*Phone:* ${form.phone}`,
+      form.specialRequests ? `*Requests:* ${form.specialRequests}` : "",
+    ].filter(Boolean).join("\n");
+  };
+
   const handleSubmit = async () => {
     setSubmitting(true);
     try {
@@ -95,15 +113,14 @@ export default function BookPage() {
       if (data.success) {
         setLeadCode(data.leadCode);
         setSubmitted(true);
-        // Redirect to thank-you for Google Ads conversion tracking
-        window.location.href = "/thank-you";
       }
     } catch (e) {
       console.error(e);
-      // Redirect to thank-you even on error (lead was likely saved)
-      window.location.href = "/thank-you";
     } finally {
       setSubmitting(false);
+      // Open WhatsApp with booking details + redirect to thank-you
+      window.open(`https://wa.me/918960070105?text=${encodeURIComponent(buildWaMsg())}`, "_blank");
+      window.location.href = "/thank-you";
     }
   };
 
