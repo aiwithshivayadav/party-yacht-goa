@@ -66,11 +66,12 @@ export const metadata: Metadata = {
   // ── Icons ──
   icons: {
     icon: [
-      { url: "/favicon.png", sizes: "32x32" },
-      { url: "/favicon.png", sizes: "192x192" },
+      { url: "/favicon.ico", sizes: "32x32", type: "image/x-icon" },
+      { url: "/logo.png", sizes: "192x192", type: "image/png" },
+      { url: "/logo.png", sizes: "512x512", type: "image/png" },
     ],
-    apple: "/favicon.png",
-    shortcut: "/favicon.png",
+    apple: "/apple-touch-icon.png",
+    shortcut: "/favicon.ico",
   },
 
   // ── Verification ──

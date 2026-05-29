@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { WHATSAPP_BASE } from "@/lib/data";
@@ -11,6 +12,7 @@ const WHATSAPP = `${WHATSAPP_BASE}?text=Hi%2C%20I%27d%20like%20to%20book%20a%20y
 
 const NAV_LINKS = [
   { label: "Experiences", href: "/experiences" },
+  { label: "Events", href: "/events" },
   {
     label: "Yachts",
     href: "/yachts",
@@ -60,10 +62,15 @@ export default function Navbar() {
       >
         <div className="container-luxury flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative w-9 h-9 flex items-center justify-center rounded-full border border-gold/40 group-hover:border-gold/80 transition-colors duration-300">
-              <span className="text-sm font-heading text-gradient-gold" style={{ fontFamily: "var(--font-cormorant)", fontWeight: 600, letterSpacing: "0.05em" }}>PYG</span>
-            </div>
+          <Link href="/" className="flex items-center gap-2 group">
+            <Image
+              src="/logo.png"
+              alt="Party Yacht Goa"
+              width={52}
+              height={52}
+              className="rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
+              priority
+            />
             <div className="hidden sm:block">
               <div className="text-white text-sm font-medium tracking-[0.15em] uppercase" style={{ fontFamily: "var(--font-inter)" }}>
                 Party Yacht

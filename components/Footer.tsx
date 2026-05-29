@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Phone, Mail, MapPin, Instagram, Facebook, Youtube } from "lucide-react";
 
 const QUICK_LINKS = [
@@ -47,11 +48,13 @@ export default function Footer() {
           {/* Brand column */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 rounded-full border border-gold/40 flex items-center justify-center">
-                <span className="text-gradient-gold font-heading text-base" style={{ fontFamily: "var(--font-cormorant)", fontWeight: 600 }}>
-                  PYG
-                </span>
-              </div>
+              <Image
+                src="/logo.png"
+                alt="Party Yacht Goa"
+                width={48}
+                height={48}
+                className="rounded-full object-cover"
+              />
               <div>
                 <div className="text-white text-sm tracking-[0.15em] uppercase" style={{ fontFamily: "var(--font-inter)", fontWeight: 500 }}>
                   Party Yacht Goa
