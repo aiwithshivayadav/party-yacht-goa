@@ -56,9 +56,9 @@ export const YACHTS: Yacht[] = [
       "Life Jackets",
       "Bluetooth Audio",
       "Cooler & Ice Service",
-      "Seating for 50",
       "Canopy Shade Area",
       "Safety Equipment",
+      "Water, Ice & Soft Drinks Complimentary",
     ],
     specs: [
       { label: "Length", value: "42 ft" },
@@ -96,6 +96,7 @@ export const YACHTS: Yacht[] = [
       "Corporate Setup Available",
       "Projector On Request",
       "Safety Crew",
+      "Water, Ice & Soft Drinks Complimentary",
     ],
     specs: [
       { label: "Length", value: "45 ft" },
@@ -131,6 +132,7 @@ export const YACHTS: Yacht[] = [
       "Comfortable Seating",
       "LED Accent Lighting",
       "Safety Equipment",
+      "Water, Ice & Soft Drinks Complimentary",
     ],
     specs: [
       { label: "Length", value: "40 ft" },
@@ -166,6 +168,7 @@ export const YACHTS: Yacht[] = [
       "Large Open Deck",
       "Bluetooth Connectivity",
       "Safety Crew",
+      "Chips, Namkeen, Water, Ice, Soda & Soft Drinks Complimentary",
     ],
     specs: [
       { label: "Length", value: "40 ft" },
@@ -201,6 +204,7 @@ export const YACHTS: Yacht[] = [
       "Proposal Décor Available",
       "Candles & Rose Petals",
       "Champagne Service",
+      "Water, Ice & Soft Drinks Complimentary",
     ],
     specs: [
       { label: "Length", value: "36 ft" },
@@ -235,6 +239,7 @@ export const YACHTS: Yacht[] = [
       "Spacious Layout",
       "Bar Setup",
       "Safety Gear",
+      "Water, Ice & Soft Drinks Complimentary",
     ],
     specs: [
       { label: "Length", value: "38 ft" },
@@ -268,6 +273,7 @@ export const YACHTS: Yacht[] = [
       "Snack & Beverage Bar",
       "Relaxed Open Deck",
       "Safety Equipment",
+      "Chips, Namkeen, Water, Ice, Soda & Soft Drinks Complimentary",
     ],
     specs: [
       { label: "Length", value: "35 ft" },
@@ -301,6 +307,7 @@ export const YACHTS: Yacht[] = [
       "Thrilling Ocean Ride",
       "Photo-Friendly Layout",
       "Bluetooth Audio",
+      "Water, Ice & Soft Drinks Complimentary",
     ],
     specs: [
       { label: "Length", value: "30 ft" },
@@ -334,6 +341,7 @@ export const YACHTS: Yacht[] = [
       "Group Seating",
       "Refreshment Bar",
       "Safety Equipment",
+      "Water, Ice & Soft Drinks Complimentary",
     ],
     specs: [
       { label: "Length", value: "32 ft" },
@@ -367,6 +375,7 @@ export const YACHTS: Yacht[] = [
       "Sunset Views",
       "Romantic Décor Available",
       "Private Experience",
+      "Water, Ice & Soft Drinks Complimentary",
     ],
     specs: [
       { label: "Length", value: "28 ft" },
@@ -400,6 +409,7 @@ export const YACHTS: Yacht[] = [
       "Compact & Intimate",
       "Sunset Oriented",
       "Couple Décor On Request",
+      "Water, Ice & Soft Drinks Complimentary",
     ],
     specs: [
       { label: "Length", value: "25 ft" },
