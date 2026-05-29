@@ -54,6 +54,8 @@ export default function ContactPage() {
   const handleSubmit = () => {
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWaMsg(form))}`, "_blank");
     setSubmitted(true);
+    // Redirect to thank-you for Google Ads conversion tracking
+    window.location.href = "/thank-you";
   };
 
   return (

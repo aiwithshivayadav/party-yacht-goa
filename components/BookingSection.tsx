@@ -67,6 +67,8 @@ export default function BookingSection() {
     const msg = buildWhatsAppMessage(form);
     const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
     window.open(url, "_blank");
+    // Redirect to thank-you for Google Ads conversion tracking
+    window.location.href = "/thank-you";
   };
 
   const guestCount = parseInt(form.guests) || 0;

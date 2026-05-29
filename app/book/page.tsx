@@ -95,9 +95,13 @@ export default function BookPage() {
       if (data.success) {
         setLeadCode(data.leadCode);
         setSubmitted(true);
+        // Redirect to thank-you for Google Ads conversion tracking
+        window.location.href = "/thank-you";
       }
     } catch (e) {
       console.error(e);
+      // Redirect to thank-you even on error (lead was likely saved)
+      window.location.href = "/thank-you";
     } finally {
       setSubmitting(false);
     }

@@ -76,7 +76,7 @@ export default function BookingModal({ isOpen, onClose, yachtName = "", yachtSlu
 
     setStep("success");
 
-    // Auto-redirect to WhatsApp after 1.5s
+    // Open WhatsApp + redirect to thank-you for conversion tracking
     setTimeout(() => {
       const msg = [
         `Hi! I'd like to book a yacht in Goa 🛥️`,
@@ -91,6 +91,7 @@ export default function BookingModal({ isOpen, onClose, yachtName = "", yachtSlu
       ].filter(Boolean).join("\n");
 
       window.open(`https://wa.me/918960070105?text=${encodeURIComponent(msg)}`, "_blank");
+      window.location.href = "/thank-you";
     }, 1500);
   };
 
