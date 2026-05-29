@@ -7,7 +7,7 @@ const TRUST_ITEMS = [
   { icon: Star, value: "4.9★", label: "Guest Rating", sub: "247 reviews" },
   { icon: Users, value: "1,200+", label: "Parties Hosted", sub: "Since 2015" },
   { icon: Shield, value: "100%", label: "Safety Record", sub: "Licensed & insured" },
-  { icon: Award, value: "11", label: "Premium Yachts", sub: "₹8K–₹25K+" },
+  { icon: Award, value: "11", label: "Premium Yachts", sub: "₹14K–₹35K+" },
 ];
 
 export default function TrustBar() {

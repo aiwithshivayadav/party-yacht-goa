@@ -12,17 +12,17 @@ const STEPS = [
 ];
 
 const YACHTS_SIMPLE = [
-  { slug: "sunset-42", name: "Sunset 42", capacity: "Up to 50", price: "₹25,000+" },
+  { slug: "sunset-42", name: "Sunset 42", capacity: "Up to 50", price: "₹29,000+" },
   { slug: "mv-krishna", name: "MV Krishna", capacity: "Up to 40", price: "₹22,000+" },
-  { slug: "orca", name: "Orca", capacity: "Up to 30", price: "₹20,000+" },
-  { slug: "polaris", name: "Polaris", capacity: "Up to 30", price: "₹18,000+" },
-  { slug: "prestige-36", name: "Prestige 36", capacity: "Up to 20", price: "₹15,000+" },
+  { slug: "orca", name: "Orca", capacity: "Up to 30", price: "₹24,500+" },
+  { slug: "polaris", name: "Polaris", capacity: "Up to 30", price: "₹35,000+" },
+  { slug: "prestige-36", name: "Prestige 36", capacity: "Up to 20", price: "₹18,000+" },
   { slug: "malini", name: "Malini Waver Rider", capacity: "Up to 25", price: "₹14,000+" },
-  { slug: "shantam", name: "Shantam", capacity: "Up to 20", price: "₹12,000+" },
-  { slug: "blue-fin", name: "Blue Fin", capacity: "Up to 15", price: "₹10,000+" },
-  { slug: "fun-liner", name: "Fun Liner", capacity: "Up to 20", price: "₹10,000+" },
-  { slug: "manta-ray", name: "Manta Ray", capacity: "Up to 12", price: "₹9,000+" },
-  { slug: "sea-ray", name: "Sea Ray", capacity: "Up to 10", price: "₹8,000+" },
+  { slug: "shantam", name: "Shantam", capacity: "Up to 20", price: "₹35,000+" },
+  { slug: "blue-fin", name: "Blue Fin", capacity: "Up to 15", price: "₹14,000+" },
+  { slug: "fun-liner", name: "Fun Liner", capacity: "Up to 20", price: "₹18,000+" },
+  { slug: "manta-ray", name: "Manta Ray", capacity: "Up to 12", price: "₹15,000+" },
+  { slug: "sea-ray", name: "Sea Ray", capacity: "Up to 10", price: "₹17,000+" },
 ];
 
 const OCCASIONS = ["Sunset Cruise", "Birthday Party", "Bachelor Party", "Couple Date", "Corporate Event", "DJ Night", "Proposal", "Fireworks Night", "Other"];

@@ -7,7 +7,7 @@ import { Plus, Minus } from "lucide-react";
 const FAQS = [
   {
     q: "How much does it cost to rent a yacht in Goa?",
-    a: "Yacht rentals in Goa start from ₹8,000 for a 2-hour sunset cruise for small groups. Party yachts for larger groups typically range from ₹15,000 to ₹25,000+ per cruise. Prices depend on the yacht, duration, and group size. WhatsApp us for a custom quote.",
+    a: "Yacht rentals in Goa start from ₹14,000 for a 2-hour cruise for small groups. Party yachts for larger groups typically range from ₹18,000 to ₹35,000+ per cruise. Prices depend on the yacht, duration, and group size. WhatsApp us for a custom quote.",
   },
   {
     q: "How many guests can a party yacht accommodate?",

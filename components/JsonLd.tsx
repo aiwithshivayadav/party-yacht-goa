@@ -63,12 +63,12 @@ export default function JsonLd() {
       "@type": "OfferCatalog",
       name: "Yacht Charter Services",
       itemListElement: [
-        { "@type": "Offer", name: "Sunset Cruise", price: "8000", priceCurrency: "INR" },
-        { "@type": "Offer", name: "Birthday Party Yacht", price: "12000", priceCurrency: "INR" },
-        { "@type": "Offer", name: "Bachelor Party Yacht", price: "15000", priceCurrency: "INR" },
-        { "@type": "Offer", name: "Corporate Yacht Event", price: "20000", priceCurrency: "INR" },
-        { "@type": "Offer", name: "DJ Yacht Night", price: "18000", priceCurrency: "INR" },
-        { "@type": "Offer", name: "Proposal Setup Yacht", price: "12000", priceCurrency: "INR" },
+        { "@type": "Offer", name: "Sunset Cruise", price: "14000", priceCurrency: "INR" },
+        { "@type": "Offer", name: "Birthday Party Yacht", price: "18000", priceCurrency: "INR" },
+        { "@type": "Offer", name: "Bachelor Party Yacht", price: "18000", priceCurrency: "INR" },
+        { "@type": "Offer", name: "Corporate Yacht Event", price: "22000", priceCurrency: "INR" },
+        { "@type": "Offer", name: "DJ Yacht Night", price: "29000", priceCurrency: "INR" },
+        { "@type": "Offer", name: "Proposal Setup Yacht", price: "17000", priceCurrency: "INR" },
       ],
     },
   };
@@ -82,7 +82,7 @@ export default function JsonLd() {
         name: "How much does it cost to rent a yacht in Goa?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yacht rentals in Goa start from ₹8,000 for a 2-hour sunset cruise for small groups. Party yachts for larger groups typically range from ₹15,000 to ₹25,000+ per cruise. Prices depend on the yacht, duration, and group size.",
+          text: "Yacht rentals in Goa start from ₹14,000 for a 2-hour cruise for small groups. Party yachts for larger groups typically range from ₹18,000 to ₹35,000+ per cruise. Prices depend on the yacht, duration, and group size.",
         },
       },
       {
