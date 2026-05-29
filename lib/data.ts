@@ -41,7 +41,7 @@ export const YACHTS: Yacht[] = [
     tagline: "The Ultimate Party Vessel",
     description:
       "The Sunset 42 is Goa's most sought-after party yacht. With a 42-foot deck, powerful DJ system, full LED lighting rig, and a dance floor built for the ocean, this vessel transforms every voyage into a legendary celebration. Ideal for large groups who want to experience Goa nightlife at its most electric — from the middle of the Arabian Sea.",
-    capacity: 50,
+    capacity: 15,
     length: "42 ft",
     priceFrom: 29000,
     priceUnit: "per cruise",
@@ -116,7 +116,7 @@ export const YACHTS: Yacht[] = [
     tagline: "Power Meets Elegance",
     description:
       "The Orca is a sleek, powerful yacht that balances luxury and energy. With a spacious sun deck, premium sound, and a full bar setup, it's equally suited to intimate corporate gatherings and spirited celebrations. The Orca's bold lines and smooth glide make every Goa sunset cruise feel cinematic.",
-    capacity: 30,
+    capacity: 16,
     length: "40 ft",
     priceFrom: 24500,
     priceUnit: "per cruise",
@@ -151,7 +151,7 @@ export const YACHTS: Yacht[] = [
     tagline: "Navigate in Style",
     description:
       "Polaris is a premium 40-foot cruiser with a refined aesthetic. Its expansive deck, elegant lounge seating, and powerful audio setup create an atmosphere that feels more like a floating rooftop than a yacht. Perfect for corporate teams looking to impress or birthday groups wanting to own the horizon.",
-    capacity: 30,
+    capacity: 20,
     length: "40 ft",
     priceFrom: 35000,
     priceUnit: "per cruise",
@@ -186,7 +186,7 @@ export const YACHTS: Yacht[] = [
     tagline: "Intimate Luxury at Sea",
     description:
       "The Prestige 36 is our most intimate luxury offering. Designed for couples, small groups, and milestone celebrations, it delivers a sense of private exclusivity that larger vessels simply cannot. Proposal setups, anniversary dinners, and romantic sunset cruises feel extraordinary aboard this vessel.",
-    capacity: 20,
+    capacity: 8,
     length: "36 ft",
     priceFrom: 18000,
     priceUnit: "per cruise",
@@ -221,7 +221,7 @@ export const YACHTS: Yacht[] = [
     tagline: "Adventure on the Arabian Sea",
     description:
       "The Malini Waver Rider brings a spirit of adventure to your Goa experience. Built for dynamic cruising, this 38-foot vessel is equally at home hosting a birthday bash or a high-energy bachelor party. Its open deck and thrilling rides through Goa's waves make it a standout choice for those who like their ocean experience with a little adrenaline.",
-    capacity: 25,
+    capacity: 6,
     length: "38 ft",
     priceFrom: 14000,
     priceUnit: "per cruise",
@@ -255,7 +255,7 @@ export const YACHTS: Yacht[] = [
     tagline: "Serene Seas, Grand Moments",
     description:
       "Shantam is perfect for those who want a relaxed, unhurried experience on the water. With comfortable seating, a good sound system, and a refreshment bar, it offers everything you need for a beautiful sunset cruise or a small group celebration without the intensity of a party vessel.",
-    capacity: 20,
+    capacity: 25,
     length: "35 ft",
     priceFrom: 35000,
     priceUnit: "per cruise",
@@ -288,7 +288,7 @@ export const YACHTS: Yacht[] = [
     tagline: "Speed, Style & the Sea",
     description:
       "Blue Fin is a sleek speedboat built for thrill-seekers who want to feel the rush of the Arabian Sea. Perfect for couples and small groups, it zips across Goa's waters with style, offering jaw-dropping views, wind in your hair, and the kind of freedom you can only get on the open ocean.",
-    capacity: 15,
+    capacity: 6,
     length: "30 ft",
     priceFrom: 14000,
     priceUnit: "per cruise",
@@ -321,7 +321,7 @@ export const YACHTS: Yacht[] = [
     tagline: "Pure Fun on the Water",
     description:
       "Fun Liner lives up to its name — it's built for groups who want maximum fun with great value. Spacious, music-ready, and group-friendly, it's a favourite for birthday groups and bachelor parties who want the yacht experience without the premium price tag.",
-    capacity: 20,
+    capacity: 12,
     length: "32 ft",
     priceFrom: 18000,
     priceUnit: "per cruise",
@@ -353,8 +353,8 @@ export const YACHTS: Yacht[] = [
     name: "Manta Ray",
     tagline: "Glide Like a Legend",
     description:
-      "The Manta Ray is designed for the most intimate ocean experiences. With room for up to 12 guests and a design built for romantic evenings, it's our top pick for couples, proposal setups, and small group sunset cruises. Minimal, beautiful, and deeply personal.",
-    capacity: 12,
+      "The Manta Ray is designed for the most intimate ocean experiences. With room for up to 8 guests and a design built for romantic evenings, it's our top pick for couples, proposal setups, and small group sunset cruises. Minimal, beautiful, and deeply personal.",
+    capacity: 8,
     length: "28 ft",
     priceFrom: 15000,
     priceUnit: "per cruise",
