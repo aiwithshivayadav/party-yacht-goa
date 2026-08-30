@@ -123,8 +123,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', 'AW-18196973416');
+            gtag('config', 'AW-18393219164');
+            gtag('set', 'linker', { domains: [
+              'princesadinnercruise.com','royalcruisegoa.com','partyyachtgoa.com',
+              'calmacruisegoa.com','amigosrivercruising.com','goatrippackage.com',
+              'dreamtourgoa.com'
+            ]});
           `}
         </Script>
+
+        <Script id="bridge-config" strategy="afterInteractive">
+          {`window.BRIDGE = {
+            property: 'partyyacht',
+            layer: 'd2c',
+            ladderTier: 4,
+            whatsapp: '918960070105',
+            spa: true,
+            collector: 'https://bridge.srv1807055.hstgr.cloud/api/collect',
+            clickIdParams: ['gclid','wbraid','gbraid','fbclid','ttclid','msclkid'],
+            utmParams: ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'],
+            storageKey: 'bridge_attr',
+            storageDays: 90,
+            clickIdLength: 8,
+            refPrefix: 'REF',
+            defaultMessage: "Hi, I'd like to book Party Yacht Goa"
+          };`}
+        </Script>
+        <Script src="https://bridge.srv1807055.hstgr.cloud/bridge.js" strategy="afterInteractive" />
 
         {children}
         <MobileCtaBar />
